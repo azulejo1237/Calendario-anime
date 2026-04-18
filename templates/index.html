@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8b5cf6">
+  <meta name="msapplication-navbutton-color" content="#8b5cf6">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Calendario de Anime</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <canvas id="bgParticles"></canvas>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <a href="/" class="brand-home" aria-label="Ir al inicio">
+          <div class="brand-icon">⏺</div>
+        </a>
+        <div>
+          <h1>Calendario de Anime</h1>
+          <p>Estrenos por día y animes seguidos</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <input id="searchInput" type="text" placeholder="Buscar anime..." />
+        <button id="calendarTab" class="btn btn-primary tab-btn active">📅 Calendario</button>
+        <button id="followedTab" class="pill followed-nav">★ Seguidos</button>
+      </div>
+    </header>
+
+    <p id="statusText" class="status">Cargando datos...</p>
+
+    <nav id="daysNav" class="days"></nav>
+
+    <main>
+      <section id="calendarView">
+        <section class="section-head">
+          <h2 id="dayTitle">Cargando...</h2>
+          <span id="animeCount" class="count"></span>
+        </section>
+
+        <section id="animeGrid" class="grid"></section>
+      </section>
+
+      <section id="followedView" class="hidden">
+        <div class="followed-filters">
+          <button class="filter-pill active" data-followed-filter="all">Todos</button>
+          <button class="filter-pill" data-followed-filter="today">Hoy</button>
+          <button class="filter-pill" data-followed-filter="tomorrow">Mañana</button>
+          <button class="filter-pill" data-followed-filter="week">Esta semana</button>
+        </div>
+
+        <section class="section-head">
+          <h2>★ Seguidos</h2>
+          <span id="followedCount" class="count"></span>
+        </section>
+
+        <section id="followedGrid" class="grid"></section>
+      </section>
+    </main>
+  </div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden"></div>
+
+<div id="animeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <button id="closeModalBtn" class="modal-close" aria-label="Cerrar">✕</button>
+
+  <div class="modal-content">
+    <img id="modalImage" class="modal-image" src="" alt="" />
+
+    <div class="modal-info">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMeta"></p>
+
+      <div class="modal-actions">
+        <button id="followBtn" class="btn btn-secondary" type="button">★ Seguir anime</button>
+        <button id="toggleModalDescBtn" class="btn btn-secondary" type="button">Ver descripción</button>
+      </div>
+
+      <p id="modalDesc" class="modal-desc hidden"></p>
+
+      <h4>Links para verlo</h4>
+      <div id="linksList" class="links-list"></div>
+
+      <div class="link-toolbar">
+        <button id="openAddLinkBtn" type="button" class="btn btn-primary">＋ Agregar link personalizado</button>
+        <button id="toggleLinkEditBtn" type="button" class="btn btn-secondary">✎ Editar links</button>
+        <button id="undoDeleteLinkBtn" type="button" class="btn btn-secondary hidden">↩ Deshacer borrado</button>
+      </div>
+
+      <p id="linkEditHint" class="link-edit-hint hidden">
+        Modo edición activo: hacé clic en un link para cambiarlo.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="linkEditorBackdrop" class="modal-backdrop hidden link-editor-backdrop"></div>
+
+<div id="linkEditorModal" class="modal hidden link-editor-modal" role="dialog" aria-modal="true" aria-labelledby="linkEditorTitle">
+  <button id="closeLinkEditorBtn" class="modal-close" aria-label="Cerrar">✕</button>
+
+  <div class="link-editor-body">
+    <h3 id="linkEditorTitle">Agregar link personalizado</h3>
+    <p id="linkEditorSubtitle">Poné el nombre de la página y la URL completa.</p>
+
+    <div class="link-editor-form">
+      <label class="link-field">
+        <span>Nombre</span>
+        <input id="linkEditorName" type="text" placeholder="AnimeFLV">
+      </label>
+
+      <label class="link-field">
+        <span>URL</span>
+        <input id="linkEditorUrl" type="url" placeholder="https://www4.animeflv.net/anime/great-teacher-onizuka">
+      </label>
+
+      <div class="link-editor-actions">
+        <button id="saveLinkBtn" type="button" class="btn btn-primary">Agregar</button>
+        <button id="cancelLinkBtn" type="button" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-04-13T00:00:00",
+  "days": {
+    "lunes": [
+      {
+        "id": "1",
+        "title": "Fangkai Nage Nüwu",
+        "episode": 7,
+        "image": "https://placehold.co/600x800/png?text=Anime+1",
+        "popular": true,
+        "description": "Ejemplo de anime para el calendario.",
+        "airingAt": "2026-04-13T20:00:00",
+        "links": [
+          { "name": "Crunchyroll", "url": "https://www.crunchyroll.com" },
+          { "name": "Netflix", "url": "https://www.netflix.com" },
+          { "name": "Sitio oficial", "url": "https://www.anime-planet.com" }
+        ]
+      },
+      {
+        "id": "2",
+        "title": "Tongari Boushi no Atelier",
+        "episode": 3,
+        "image": "https://placehold.co/600x800/png?text=Anime+2",
+        "popular": false,
+        "description": "Otro ejemplo para probar el modal.",
+        "airingAt": "2026-04-13T21:00:00",
+        "links": [
+          { "name": "Crunchyroll", "url": "https://www.crunchyroll.com" },
+          { "name": "Netflix", "url": "https://www.netflix.com" }
+        ]
+      }
+    ],
+    "martes": [],
+    "miércoles": [],
+    "jueves": [],
+    "viernes": [],
+    "sábado": [],
+    "domingo": []
+  }
+}
